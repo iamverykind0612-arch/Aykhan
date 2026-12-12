@@ -1,0 +1,63 @@
+
+class Kitten:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+        self.hunger = 50
+        self.energy = 100
+        self.happiness = 50
+
+    def eat(self):
+        self.hunger -= 20
+        if self.hunger < 0:
+            self.hunger = 0
+        print(self.name, "is eating. Yummy!")
+
+    def play(self):
+        if self.energy >= 20:
+            self.energy -= 20
+            self.hunger += 10
+            self.happiness += 20
+
+            if self.happiness > 100:
+                self.happiness = 100
+
+            print(self.name, "is playing with a toy!")
+        else:
+            print(self.name, "is too tired to play.")
+
+    def sleep(self):
+        self.energy += 40
+
+        if self.energy > 100:
+            self.energy = 100
+
+        print(self.name, "is sleeping. Zzz...")
+
+    def show_status(self):
+        print("\n--- KITTEN STATUS ---")
+        print("Name:", self.name)
+        print("Age:", self.age, "months")
+        print("Hunger:", self.hunger)
+        print("Energy:", self.energy)
+        print("Happiness:", self.happiness)
+        print("--------------------")
+
+    def birthday(self):
+        self.age += 1
+        print("Happy birthday,", self.name, "!")
+        
+
+# Creating our kitten
+my_kitten = Kitten("Milo", 3)
+
+# Taking care of the kitten
+my_kitten.show_status()
+
+my_kitten.eat()
+my_kitten.play()
+my_kitten.sleep()
+my_kitten.birthday()
+
+# Final status
+my_kitten.show_status()
