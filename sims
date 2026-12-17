@@ -1,0 +1,41 @@
+
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def talk(self):
+        print(self.name, "is talking to the pet.")
+
+    def play(self, pet):
+        print(self.name, "is playing with", pet.name)
+        pet.happiness += 10
+
+    def feed(self, pet):
+        print(self.name, "is feeding", pet.name)
+        pet.hunger -= 10
+
+
+class Pet:
+    def __init__(self, name):
+        self.name = name
+        self.hunger = 50
+        self.happiness = 50
+
+    def show_status(self):
+        print("Pet:", self.name)
+        print("Hunger:", self.hunger)
+        print("Happiness:", self.happiness)
+
+
+# Create objects
+person1 = Person("Alex")
+pet1 = Pet("Max")
+
+# Simulation
+person1.talk()
+person1.play(pet1)
+person1.feed(pet1)
+
+print()
+
+pet1.show_status()
