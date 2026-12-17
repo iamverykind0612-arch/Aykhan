@@ -1,0 +1,52 @@
+
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def talk(self):
+        print(self.name, "is talking.")
+
+    def show_name(self):
+        print("Character name:", self.name)
+
+
+class Needs:
+    def __init__(self):
+        self.hunger = 50
+        self.energy = 50
+
+    def eat(self):
+        self.hunger += 10
+        print("The character is eating.")
+
+    def sleep(self):
+        self.energy += 10
+        print("The character is sleeping.")
+
+
+class Sim(Person, Needs):
+    def __init__(self, name):
+        Person.__init__(self, name)
+        Needs.__init__(self)
+
+    def show_status(self):
+        print("Hunger:", self.hunger)
+        print("Energy:", self.energy)
+
+    def show_info(self):
+        print("My Sim character:")
+        super().show_name()
+
+
+# Create a character
+sim1 = Sim("Alex")
+
+# Use methods from both parent classes
+sim1.talk()
+sim1.eat()
+sim1.sleep()
+
+print()
+
+sim1.show_info()
+sim1.show_status()
